@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StrategySpec",
+  "type": "object",
+  "required": [
+    "market",
+    "universe",
+    "timeframe",
+    "entry_rule",
+    "exit_rule",
+    "direction",
+    "risk",
+    "costs"
+  ],
+  "properties": {
+    "market": { "type": "string" },
+    "universe": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "timeframe": { "type": "string" },
+    "entry_rule": { "type": "string" },
+    "exit_rule": { "type": "string" },
+    "filter_rule": { "type": "string" },
+    "direction": { "enum": ["long", "short", "both"] },
+    "risk": {
+      "type": "object",
+      "required": ["position_sizing", "stop_loss"],
+      "properties": {
+        "position_sizing": { "type": "string" },
+        "stop_loss": { "type": "string" },
+        "take_profit": { "type": "string" },
+        "trailing_stop": { "type": "string" }
+      }
+    },
+    "costs": {
+      "type": "object",
+      "required": ["fee", "slippage", "execution_model"],
+      "properties": {
+        "fee": { "type": "number", "minimum": 0 },
+        "slippage": { "type": "number", "minimum": 0 },
+        "execution_model": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

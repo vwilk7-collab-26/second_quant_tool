@@ -3,11 +3,15 @@
 새로 시작하는 퀀트 전략 테스팅 툴 프로젝트입니다.
 
 ## Docs
-- `docs/PROJECT_VISION.md`
-- `docs/COLLAB_WORKFLOW.md`
+- `docs/00_CONTEXT.md`
+- `docs/WORKFLOW.md`
+- `docs/DoD.md`
+- `docs/03_REQUIREMENTS.md`
+- `docs/05_TEST_PLAN.md`
+- `docs/06_ARCHITECTURE.md`
 
 ## 시작
 
 ```bash
-git init -b main
+git status
 ```
