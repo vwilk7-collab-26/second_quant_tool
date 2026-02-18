@@ -1,0 +1,67 @@
+"""Main application window."""
+
+from __future__ import annotations
+
+from PySide6.QtWidgets import QMainWindow, QStackedWidget
+
+from quant_tool.storage.db import init_db
+
+
+class MainWindow(QMainWindow):
+    """Three-page application: Projects -> Strategy -> Results."""
+
+    PAGE_PROJECTS = 0
+    PAGE_STRATEGY = 1
+    PAGE_RESULTS = 2
+
+    def __init__(self) -> None:
+        super().__init__()
+        init_db()
+        self.setWindowTitle("퀀트 전략 백테스팅 툴")
+        self.resize(1280, 800)
+
+        self._stack = QStackedWidget()
+        self.setCentralWidget(self._stack)
+
+        # Lazy imports to avoid circular dependencies
+        from quant_tool.ui.pages.page1_projects import Page1Projects
+        from quant_tool.ui.pages.page2_strategy import Page2Strategy
+        from quant_tool.ui.pages.page3_results import Page3Results
+
+        self._page1 = Page1Projects(self)
+        self._page2 = Page2Strategy(self)
+        self._page3 = Page3Results(self)
+
+        self._stack.addWidget(self._page1)  # index 0
+        self._stack.addWidget(self._page2)  # index 1
+        self._stack.addWidget(self._page3)  # index 2
+
+        self._stack.setCurrentIndex(self.PAGE_PROJECTS)
+
+    def show_page(self, index: int, **kwargs) -> None:
+        """Navigate to a page, passing optional context kwargs."""
+        page = self._stack.widget(index)
+        if hasattr(page, "on_enter"):
+            page.on_enter(**kwargs)
+        self._stack.setCurrentIndex(index)
+
+    def go_to_projects(self) -> None:
+        self.show_page(self.PAGE_PROJECTS)
+
+    def go_to_strategy(self, project_id: str) -> None:
+        self.show_page(self.PAGE_STRATEGY, project_id=project_id)
+
+    def go_to_results(self, project_id: str) -> None:
+        self.show_page(self.PAGE_RESULTS, project_id=project_id)
+
+
+def main() -> None:
+    """Entry point for quant-tool console script."""
+    import sys
+
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec())

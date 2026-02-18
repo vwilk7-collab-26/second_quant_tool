@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quant-tool"
+version = "0.1.0"
+description = "Quantitative strategy backtesting tool with PySide6 UI"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+
+dependencies = [
+    # UI
+    "PySide6>=6.6.0",
+    "pyqtgraph>=0.13.3",
+    # Data
+    "ccxt>=4.2.0",
+    "pandas>=2.1.0",
+    "pyarrow>=14.0.0",
+    # Schema
+    "pydantic>=2.5.0",
+    # AI
+    "google-generativeai>=0.4.0",
+    # Reports
+    "openpyxl>=3.1.0",
+    "fpdf2>=2.7.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+quant-tool = "quant_tool.ui.main_window:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quant_tool"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=src/quant_tool --cov-report=term-missing --cov-report=html"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["quant_tool"]
+
+[tool.coverage.run]
+source = ["src/quant_tool"]
+omit = ["*/ui/*", "*/tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

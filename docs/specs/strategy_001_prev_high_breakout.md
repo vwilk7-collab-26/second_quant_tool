@@ -28,6 +28,30 @@
 - `stop_loss_pct_after_breakout`: 돌파 후 손절 퍼센트
   - 후보값: `2%` ~ `5%` (1% 간격, 총 4개)
 
+## 포지션 사이징 및 비용 기본값 (확정)
+
+### 포지션 사이징
+- MVP 기본값: 가용 자본 100% 투입 (all-in per signal)
+- 동시 다중 포지션 없음: 포지션 오픈 중 새 진입 신호 발생 시 무시(skip)
+- 롱 전용(long only): 숏 진입 없음
+
+### 거래 비용
+- 수수료(fee): 편도 0.1% per trade (Binance 스팟 기준)
+- 슬리피지(slippage): 편도 0.05% per fill
+- 왕복 총 비용 예시: 수수료 0.2% + 슬리피지 0.1% = 0.3%
+
+### 비용 2배 스트레스 테스트
+- fee = 0.2%, slippage = 0.1% 조건으로 동일 시뮬레이션 재실행
+- 스트레스 테스트 결과는 리포트 부록으로 제공
+
+## lookback 경계 규칙 (lookahead 방지)
+
+- `lookback_window = bars[-(lookback_bars+1):-1]` — 현재 봉(index 0) **미포함**
+- 직전 고점 계산: `max(high[1], high[2], ..., high[lookback_bars])`
+  - `high[0]`은 현재 봉 → **포함 금지** (lookahead bias)
+- 체결 모델: 돌파 확인 봉의 **다음 봉 시가(next bar open)**
+- 이 규칙은 유닛 테스트로 off-by-one 검증 필수
+
 ## 구현 메모
 - 파라미터 수는 엔진 가드레일에 맞춰 3~4개를 유지한다.
 - 추가 파라미터(예: 진입 버퍼, 최대 보유 봉수)는 MVP 이후 단계에서 검토한다.
