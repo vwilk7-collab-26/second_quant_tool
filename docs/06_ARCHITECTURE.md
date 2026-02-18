@@ -7,9 +7,15 @@
 - 인터페이스 우선 설계 후 구현체 연결
 - 데이터 소스는 Provider 인터페이스로 추상화하고, 자산군별 어댑터를 플러그인으로 추가 가능하게 설계
 - Phase 1은 BTC 단일 공급자 구현에 집중하고, 확장 시 기존 엔진 코드는 수정 최소화
+- 비개발자 친화 흐름으로 AI Q&A -> Pine Script 생성 -> 내부 백테스트 검증 루프를 지원
 
 ## 런타임 흐름
 - input -> spec validate -> optimize/backtest -> walk-forward -> scoring -> report
+
+## Pine 코드화 흐름
+- 자연어 입력 후 AI가 누락 정보를 질문하고 StrategySpec/Pine Script를 생성한다.
+- 사용자는 생성된 Pine Script와 전략 요약을 검토한다.
+- 내부 백테스트 엔진이 ROI/MDD를 계산하고 결과 표를 출력한다.
 
 ## 최적화 실행 가드레일
 - 조건 폭증 방지를 위해 최적화 파라미터를 3~4개 단위의 그룹으로 나눠 순차 탐색한다.
