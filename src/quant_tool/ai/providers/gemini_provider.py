@@ -9,7 +9,7 @@ import google.generativeai as genai
 from quant_tool.ai.provider import AIProvider
 from quant_tool.backtest.models import BacktestResult
 
-_DEFAULT_MODEL = "gemini-1.5-flash"
+_DEFAULT_MODEL = "gemini-2.0-flash"
 
 _SYSTEM_PROMPT = """You are a quantitative analyst assistant.
 Analyse the provided backtest result and give a concise, actionable report covering:
