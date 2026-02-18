@@ -62,6 +62,12 @@ def main() -> None:
     from PySide6.QtWidgets import QApplication
 
     app = QApplication(sys.argv)
+    app.setApplicationName("퀀트 전략 백테스팅 툴")
+    app.setApplicationVersion("0.1.0")
+
     window = MainWindow()
     window.show()
+    window.raise_()       # macOS: bring window to front
+    window.activateWindow()  # macOS: give window focus
+
     sys.exit(app.exec())
