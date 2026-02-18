@@ -57,8 +57,10 @@ class MainWindow(QMainWindow):
 
 def main() -> None:
     """Entry point for quant-tool console script."""
+    import platform
     import sys
 
+    from PySide6.QtCore import QTimer
     from PySide6.QtWidgets import QApplication
 
     app = QApplication(sys.argv)
@@ -67,7 +69,16 @@ def main() -> None:
 
     window = MainWindow()
     window.show()
-    window.raise_()       # macOS: bring window to front
-    window.activateWindow()  # macOS: give window focus
+
+    # macOS: 창을 확실하게 앞으로 가져오기
+    if platform.system() == "Darwin":
+        try:
+            from AppKit import NSApp  # type: ignore[import]
+            NSApp.activateIgnoringOtherApps_(True)
+        except Exception:
+            pass
+        # Qt 이벤트 루프 시작 후 한 번 더 강제 포커스
+        QTimer.singleShot(100, window.raise_)
+        QTimer.singleShot(150, window.activateWindow)
 
     sys.exit(app.exec())
